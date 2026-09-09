@@ -1,9 +1,9 @@
+import fs, { PathLike } from 'node:fs';
+import path from 'node:path';
 import { AdditionalPage, RspressPlugin } from '@rspress/shared';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import matter from 'gray-matter';
-import fs, { PathLike } from 'node:fs';
-import path from 'node:path';
 
 // 设置为 UTC
 dayjs.extend(utc);
@@ -81,11 +81,11 @@ export class ArticleCatalog {
         // 构建文章路由
         const relativePath = path.relative(process.cwd(), filePath);
         const baseName = path.basename(filePath);
-        let route = '/' + relativePath.slice(0, -baseName.length);
+        let route = `/${relativePath.slice(0, -baseName.length)}`;
         if (route.endsWith('/')) {
             route = route.slice(0, -1);
         }
-        route = route + '.html';
+        route = `${route}.html`;
 
         const post: PostInfo = {
             title: frontmatter.title || '',

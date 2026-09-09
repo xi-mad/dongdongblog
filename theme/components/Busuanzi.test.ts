@@ -1,4 +1,4 @@
-import { mock, describe, test, expect } from 'bun:test';
+import { describe, expect, mock, test } from 'bun:test';
 
 // 拦截并 Mock 核心模块，防止加载时去解析虚拟模块引发 ENOENT 报错
 mock.module('rspress/runtime', () => {
@@ -10,9 +10,16 @@ mock.module('rspress/runtime', () => {
 
 mock.module('fetch-jsonp', () => {
     return {
-        default: () => Promise.resolve({
-            json: () => Promise.resolve({ site_uv: 0, page_pv: 0, version: 0, site_pv: 0 }),
-        }),
+        default: () =>
+            Promise.resolve({
+                json: () =>
+                    Promise.resolve({
+                        site_uv: 0,
+                        page_pv: 0,
+                        version: 0,
+                        site_pv: 0,
+                    }),
+            }),
     };
 });
 

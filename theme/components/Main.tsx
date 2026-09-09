@@ -1,8 +1,8 @@
 import dayjs from 'dayjs';
-import { posts, Post } from 'virtual-post-data';
 import { usePageData } from 'rspress/runtime';
-import Pagination from './Pagination';
+import { Post, posts } from 'virtual-post-data';
 import { useStore } from '../hooks/useStore';
+import Pagination from './Pagination';
 
 const POSTS_PER_PAGE = 5;
 
@@ -36,22 +36,34 @@ const Main = () => {
         <div className="max-w-4xl mx-auto px-4 py-8">
             <header className="home-hero">
                 <p className="eyebrow">DONGDONG / NOTES</p>
-                <h1>{currentTag ? `关于「${currentTag}」的文章` : '技术、工作与生活里的长期思考'}</h1>
-                <p className="hero-copy">一个工程师的个人博客。写代码，也记录那些值得慢慢想清楚的事。</p>
+                <h1>
+                    {currentTag
+                        ? `关于「${currentTag}」的文章`
+                        : '技术、工作与生活里的长期思考'}
+                </h1>
+                <p className="hero-copy">
+                    一个工程师的个人博客。写代码，也记录那些值得慢慢想清楚的事。
+                </p>
                 <div className="hero-links">
-                    <a href={sitePath('/article/archives')}>浏览全部文章 <span>↗</span></a>
-                    <a href={sitePath('/about')}>关于我 <span>↗</span></a>
+                    <a href={sitePath('/article/archives')}>
+                        浏览全部文章 <span>↗</span>
+                    </a>
+                    <a href={sitePath('/about')}>
+                        关于我 <span>↗</span>
+                    </a>
                 </div>
             </header>
 
-            <div className="section-heading"><span>最近写作</span><span className="section-count">{sortedPosts.length} 篇文章</span></div>
+            <div className="section-heading">
+                <span>最近写作</span>
+                <span className="section-count">
+                    {sortedPosts.length} 篇文章
+                </span>
+            </div>
 
             <div className="space-y-6">
                 {currentPosts.map((post: Post) => (
-                    <article
-                        key={post.route}
-                        className="post-card"
-                    >
+                    <article key={post.route} className="post-card">
                         <div className="flex justify-between items-start mb-3">
                             <time className="post-date">
                                 {dayjs(post.date).format('YYYY-MM-DD')}
@@ -59,10 +71,7 @@ const Main = () => {
                             {post.tags && post.tags.length > 0 && (
                                 <div className="flex gap-2">
                                     {post.tags.map((tag: string) => (
-                                        <span
-                                            key={tag}
-                                        className="post-tag"
-                                        >
+                                        <span key={tag} className="post-tag">
                                             # {tag}
                                         </span>
                                     ))}
@@ -70,10 +79,7 @@ const Main = () => {
                             )}
                         </div>
                         <h2 className="post-title">
-                            <a
-                                href={sitePath(post.route)}
-                                className=""
-                            >
+                            <a href={sitePath(post.route)} className="">
                                 {post.title}
                             </a>
                         </h2>

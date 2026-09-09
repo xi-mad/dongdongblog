@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
-import { posts } from 'virtual-post-data';
 import { usePageData } from 'rspress/runtime';
+import { posts } from 'virtual-post-data';
 
 interface PostInfo {
     title: string;
@@ -35,11 +35,11 @@ const Archives = () => {
 
     // 对年份组和组内文章进行排序
     groupedPosts.sort((a, b) => parseInt(b.year) - parseInt(a.year));
-    groupedPosts.forEach((group) => {
+    for (const group of groupedPosts) {
         group.posts.sort(
             (a, b) => dayjs(b.date).valueOf() - dayjs(a.date).valueOf()
         );
-    });
+    }
 
     return (
         <div className="page-shell">

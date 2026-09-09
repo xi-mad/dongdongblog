@@ -38,6 +38,7 @@ function getWordNumber(content: string): number {
 }
 
 // 高内聚深层估算模块
+// biome-ignore lint/complexity/noStaticOnlyClass: Keep the named API used by the plugin and tests.
 export class ReadingTimeEstimator {
     static estimate(
         content: string,
@@ -45,7 +46,8 @@ export class ReadingTimeEstimator {
         enwordPerMinute = 160
     ): ReadingTimeResult {
         const count = getWordNumber(content || '');
-        const words = count >= 1000 ? `${Math.round(count / 100) / 10}k` : count;
+        const words =
+            count >= 1000 ? `${Math.round(count / 100) / 10}k` : count;
 
         const enWord = getEnWordCount(content);
         const cnWord = getCnWordCount(content);

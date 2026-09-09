@@ -50,11 +50,13 @@ export default {
     Layout,
 };
 
+// biome-ignore lint/suspicious/noExplicitAny: Rspress exposes untyped custom components.
 export const getCustomMDXComponent = (): any => {
     const CustomMDXComponent = getRspressMDXComponent();
 
     return {
         ...CustomMDXComponent,
+        // biome-ignore lint/suspicious/noExplicitAny: Rspress component props are untyped.
         h1: (props: any) => {
             const { page } = usePageData();
             const { frontmatter } = page;

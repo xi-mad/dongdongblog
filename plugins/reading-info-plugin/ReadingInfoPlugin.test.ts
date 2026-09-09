@@ -1,4 +1,4 @@
-import { describe, test, expect } from 'bun:test';
+import { describe, expect, test } from 'bun:test';
 import { ReadingTimeEstimator, readingInfoPlugin } from './ReadingInfoPlugin';
 
 describe('ReadingTimeEstimator & ReadingInfoPlugin (Post-refactor)', () => {

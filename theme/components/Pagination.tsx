@@ -16,6 +16,7 @@ const Pagination: React.FC<PaginationProps> = ({
     return (
         <div className="pagination flex justify-center space-x-2 mt-8">
             <button
+                type="button"
                 onClick={() => onPageChange(currentPage - 1)}
                 disabled={currentPage === 1}
                 className="px-3 py-1 rounded border disabled:opacity-50"
@@ -24,6 +25,7 @@ const Pagination: React.FC<PaginationProps> = ({
             </button>
             {pages.map((page) => (
                 <button
+                    type="button"
                     key={page}
                     onClick={() => onPageChange(page)}
                     className={`px-3 py-1 rounded border ${
@@ -36,6 +38,7 @@ const Pagination: React.FC<PaginationProps> = ({
                 </button>
             ))}
             <button
+                type="button"
                 onClick={() => onPageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
                 className="px-3 py-1 rounded border disabled:opacity-50"

@@ -1,8 +1,7 @@
 import { FC } from 'react';
 import { usePageData } from 'rspress/runtime';
-import { useBusuanzi, BusuanziMeta } from './Busuanzi';
 import { useDark } from 'rspress/runtime';
-
+import { BusuanziMeta, useBusuanzi } from './Busuanzi';
 
 interface PageFrontmatter {
     date?: string;
@@ -36,6 +35,7 @@ const BottomTitle: FC = () => {
                 {date && (
                     <time className="flex items-center gap-1">
                         <svg
+                            aria-hidden="true"
                             className="w-4 h-4"
                             viewBox="0 0 24 24"
                             fill="currentColor"
@@ -48,6 +48,7 @@ const BottomTitle: FC = () => {
                 {tags.length > 0 && (
                     <div className="flex items-center gap-2">
                         <svg
+                            aria-hidden="true"
                             className="w-4 h-4"
                             viewBox="0 0 24 24"
                             fill="currentColor"
@@ -60,9 +61,10 @@ const BottomTitle: FC = () => {
                                     key={tag}
                                     className={`
                                         px-2 py-0.5 text-xs rounded-full transition-colors
-                                        ${isDark 
-                                            ? 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-                                            : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                                        ${
+                                            isDark
+                                                ? 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                                                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
                                         }
                                     `}
                                 >
@@ -75,6 +77,7 @@ const BottomTitle: FC = () => {
                 {words && (
                     <div className="flex items-center gap-1">
                         <svg
+                            aria-hidden="true"
                             className="w-4 h-4"
                             viewBox="0 0 24 24"
                             fill="currentColor"
@@ -87,6 +90,7 @@ const BottomTitle: FC = () => {
                 {readingTime && (
                     <div className="flex items-center gap-1">
                         <svg
+                            aria-hidden="true"
                             className="w-4 h-4"
                             viewBox="0 0 24 24"
                             fill="currentColor"
@@ -99,6 +103,7 @@ const BottomTitle: FC = () => {
                 {!loading && pageView > 0 && (
                     <div className="flex items-center gap-1">
                         <svg
+                            aria-hidden="true"
                             className="w-4 h-4"
                             viewBox="0 0 24 24"
                             fill="currentColor"

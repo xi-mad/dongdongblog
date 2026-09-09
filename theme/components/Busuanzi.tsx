@@ -1,6 +1,6 @@
-import { Helmet, useLocation } from 'rspress/runtime';
 import fetchJsonp from 'fetch-jsonp';
 import { useEffect, useState } from 'react';
+import { Helmet, useLocation } from 'rspress/runtime';
 
 export interface WebsiteStats {
     site_uv: number;
@@ -76,14 +76,17 @@ export const getGlobalBusuanziClient = (): BusuanziClient => {
 };
 
 // React 钩子，支持自定义 Client 注入以方便测试
-export const useBusuanzi = (client: BusuanziClient = getGlobalBusuanziClient()) => {
+export const useBusuanzi = (
+    client: BusuanziClient = getGlobalBusuanziClient()
+) => {
     const location = useLocation();
     const [loading, setLoading] = useState(true);
     const [pageView, setPageView] = useState(0);
 
     useEffect(() => {
         setLoading(true);
-        client.getStats(location.pathname)
+        client
+            .getStats(location.pathname)
             .then((data) => {
                 setPageView(data.page_pv);
             })
