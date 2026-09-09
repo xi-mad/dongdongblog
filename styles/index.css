@@ -1,3 +1,41 @@
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
+
+:root { --ink: #20211f; --muted: #72746d; --line: #dedfd8; --paper: #f7f7f3; --accent: #c85c32; }
+html.dark { --ink: #eee9df; --muted: #a6a398; --line: #3a3b37; --paper: #171816; --accent: #e28559; color-scheme: dark; }
+html, body { background: var(--paper); }
+body { color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+a { color: inherit; }
+.home-hero, .page-shell { max-width: 60rem; margin: 0 auto; padding: 5.5rem 1.5rem 2rem; }
+.home-hero { min-height: 31rem; display: flex; flex-direction: column; justify-content: center; }
+.eyebrow { color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .16em; margin: 0 0 1.5rem; }
+.home-hero h1, .page-title { max-width: 12ch; font-size: clamp(2.8rem, 8vw, 6.6rem); font-weight: 700; letter-spacing: -.07em; line-height: .98; margin: 0; }
+.hero-copy, .page-intro { max-width: 36rem; color: var(--muted); font-size: 1.1rem; line-height: 1.7; margin: 2rem 0 0; }
+.hero-links { display: flex; gap: 1.5rem; margin-top: 2rem; font-size: .9rem; font-weight: 650; }
+.hero-links a { border-bottom: 1px solid var(--ink); padding-bottom: .35rem; }
+.hero-links span { color: var(--accent); margin-left: .35rem; }
+.section-heading { max-width: 60rem; margin: 0 auto; padding: 1.25rem 1.5rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.section-count { color: var(--muted); font-weight: 500; letter-spacing: 0; text-transform: none; }
+.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 0; }
+.post-card { max-width: 60rem; margin: 0 auto; padding: 1.5rem; border-top: 1px solid var(--line); transition: background .2s ease; }
+.post-card:hover { background: color-mix(in srgb, var(--ink) 7%, var(--paper)); }
+.post-card > div:first-child { display: flex; justify-content: space-between; gap: 1rem; }
+.post-date { color: var(--muted); font-size: .78rem; }
+.post-tag { color: var(--accent); font-size: .72rem; margin-left: .45rem; }
+.post-title { font-size: clamp(1.25rem, 2vw, 1.65rem); letter-spacing: -.03em; line-height: 1.25; margin: .8rem 0 0; }
+.post-title a:hover, .archive-link:hover { color: var(--accent); }
+.site-footer { max-width: 60rem; margin: 5rem auto 0; padding: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; display: flex; justify-content: space-between; gap: 1rem; }
+.footer-note { margin: 0; }
+.page-title { font-size: clamp(3rem, 8vw, 5.5rem); }
+.archive-year { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 3rem 0; border-bottom: 1px solid var(--line); }
+.archive-year h2 { color: var(--accent); font-size: 1.2rem; margin: 0; }
+.archive-year ul { list-style: none; margin: 0; padding: 0; }
+.archive-year li { display: flex; gap: 1.25rem; padding: .5rem 0; }
+.archive-date { color: var(--muted); font-size: .82rem; min-width: 5.5rem; }
+.archive-link { font-size: 1rem; }
+html.dark .rspress-doc, html.dark .rspress-sidebar, html.dark .rspress-nav { background: var(--paper); }
+html.dark .post-card:hover { background: #242521; }
+html.dark .pagination button { border-color: var(--line); color: var(--ink); }
+html.dark .pagination button:hover { background: #242521; }
+@media (max-width: 640px) { .home-hero, .page-shell { padding-left: 1.25rem; padding-right: 1.25rem; } .home-hero { min-height: 27rem; } .post-card { padding-left: 1.25rem; padding-right: 1.25rem; } .post-card > div:first-child { align-items: flex-start; flex-direction: column; gap: .35rem; } .site-footer { flex-direction: column; margin-top: 3rem; } .archive-year { grid-template-columns: 1fr; gap: .75rem; } .archive-year li { flex-direction: column; gap: .15rem; } }

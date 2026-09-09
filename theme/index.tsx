@@ -6,7 +6,6 @@ import Theme, {
 import Archives from './components/Archives';
 import BottomTitle from './components/BottomTitle';
 import Footer from './components/Footer';
-import GiscusComment from './components/Giscus';
 import Main from './components/Main';
 import Tags from './components/Tags';
 
@@ -37,9 +36,6 @@ const Layout = () => {
     return (
         <Theme.Layout
             {...commonProps}
-            beforeDocFooter={
-                <>{frontmatter?.layout === 'article' && <GiscusComment />}</>
-            }
             components={{
                 wrapper: ({ children }: { children: React.ReactNode }) => (
                     <div>{children}</div>

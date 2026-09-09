@@ -7,8 +7,9 @@ const Footer = () => {
             : `${startYear}-${currentYear}`;
 
     return (
-        <footer className="py-6 text-center text-sm text-gray-400">
-            <p>© {yearString} Dongdong's Blog. Powered by Rspress.</p>
+        <footer className="site-footer">
+            <p>© {yearString} Dongdong's Blog</p>
+            <p className="footer-note">记录技术、工作与生活里的长期思考。</p>
         </footer>
     );
 };

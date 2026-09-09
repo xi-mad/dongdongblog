@@ -9,6 +9,8 @@ const POSTS_PER_PAGE = 5;
 const Main = () => {
     const { siteData } = usePageData();
     const { base } = siteData;
+    const sitePath = (path: string) =>
+        `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
     const { currentTag, currentPage, setCurrentPage } = useStore();
 
     // 先过滤标签，再排序
@@ -30,31 +32,28 @@ const Main = () => {
         (currentPage - 1) * POSTS_PER_PAGE,
         currentPage * POSTS_PER_PAGE
     );
-    console.log(currentPosts);
-
     return (
         <div className="max-w-4xl mx-auto px-4 py-8">
-            <header className="flex items-center gap-4 mb-12">
-                <img
-                    src={`${base}/icon.png`}
-                    alt="Blog Icon"
-                    className="w-12 h-12 rounded-lg shadow-sm"
-                />
-                <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent">
-                    {currentTag
-                        ? `Dongdong's Blog # ${currentTag}`
-                        : "Dongdong's Blog"}
-                </h1>
+            <header className="home-hero">
+                <p className="eyebrow">DONGDONG / NOTES</p>
+                <h1>{currentTag ? `关于「${currentTag}」的文章` : '技术、工作与生活里的长期思考'}</h1>
+                <p className="hero-copy">一个工程师的个人博客。写代码，也记录那些值得慢慢想清楚的事。</p>
+                <div className="hero-links">
+                    <a href={sitePath('/article/archives')}>浏览全部文章 <span>↗</span></a>
+                    <a href={sitePath('/about')}>关于我 <span>↗</span></a>
+                </div>
             </header>
+
+            <div className="section-heading"><span>最近写作</span><span className="section-count">{sortedPosts.length} 篇文章</span></div>
 
             <div className="space-y-6">
                 {currentPosts.map((post: Post) => (
                     <article
                         key={post.route}
-                        className="p-6 rounded-lg shadow hover:shadow-md transition-shadow"
+                        className="post-card"
                     >
                         <div className="flex justify-between items-start mb-3">
-                            <time className="text-sm text-gray-400">
+                            <time className="post-date">
                                 {dayjs(post.date).format('YYYY-MM-DD')}
                             </time>
                             {post.tags && post.tags.length > 0 && (
@@ -62,7 +61,7 @@ const Main = () => {
                                     {post.tags.map((tag: string) => (
                                         <span
                                             key={tag}
-                                            className="px-2 py-1 text-xs text-gray-400 rounded-full"
+                                        className="post-tag"
                                         >
                                             # {tag}
                                         </span>
@@ -70,10 +69,10 @@ const Main = () => {
                                 </div>
                             )}
                         </div>
-                        <h2 className="text-xl font-bold mb-2">
+                        <h2 className="post-title">
                             <a
-                                href={`${base}${post.route}`}
-                                className="hover:text-blue-500 transition-colors"
+                                href={sitePath(post.route)}
+                                className=""
                             >
                                 {post.title}
                             </a>

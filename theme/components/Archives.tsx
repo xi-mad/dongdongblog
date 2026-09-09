@@ -16,6 +16,8 @@ interface YearGroup {
 const Archives = () => {
     const { siteData } = usePageData();
     const { base } = siteData;
+    const sitePath = (path: string) =>
+        `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
 
     // 按年份分组
     const groupedPosts = posts.reduce((groups: YearGroup[], post) => {
@@ -40,20 +42,22 @@ const Archives = () => {
     });
 
     return (
-        <div className="max-w-4xl mx-auto px-4 py-8">
-            <h2 className="text-4xl font-bold mb-8">归档</h2>
+        <div className="page-shell">
+            <p className="eyebrow">ARCHIVE</p>
+            <h1 className="page-title">归档</h1>
+            <p className="page-intro">按时间回看这些写下来的东西。</p>
             {groupedPosts.map((group) => (
-                <div key={group.year} className="mb-8">
-                    <h2 className="text-2xl font-bold mb-4">{group.year}</h2>
-                    <ul className="space-y-3">
+                <div key={group.year} className="archive-year">
+                    <h2>{group.year}</h2>
+                    <ul>
                         {group.posts.map((post) => (
-                            <li key={post.route} className="flex items-center">
-                                <span className="text-gray-500 w-32">
+                            <li key={post.route}>
+                                <span className="archive-date">
                                     {dayjs(post.date).format('YYYY-MM-DD')}
                                 </span>
                                 <a
-                                    href={`${base}${post.route}`}
-                                    className="hover:text-blue-500"
+                                    href={sitePath(post.route)}
+                                    className="archive-link"
                                 >
                                     {post.title}
                                 </a>

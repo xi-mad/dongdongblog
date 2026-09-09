@@ -14,7 +14,7 @@ const Pagination: React.FC<PaginationProps> = ({
     const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
     return (
-        <div className="flex justify-center space-x-2 mt-8">
+        <div className="pagination flex justify-center space-x-2 mt-8">
             <button
                 onClick={() => onPageChange(currentPage - 1)}
                 disabled={currentPage === 1}

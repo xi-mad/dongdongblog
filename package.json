@@ -2,9 +2,10 @@
   "name": "dongdongblog",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "bun@1.3.14",
   "scripts": {
     "dev": "rspress dev",
-    "build": "rspress build",
+    "build": "rspress build && bun scripts/generate-static.ts",
     "preview": "rspress preview",
     "format": "biome format --write .",
     "lint": "biome lint .",
