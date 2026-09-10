@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, type FC, type PropsWithChildren } from 'react';
 import { usePageData } from 'rspress/runtime';
 import Theme, {
     getCustomMDXComponent as getRspressMDXComponent,
@@ -37,9 +37,9 @@ const Layout = () => {
         <Theme.Layout
             {...commonProps}
             components={{
-                wrapper: ({ children }: { children: React.ReactNode }) => (
+                wrapper: (({ children }: PropsWithChildren) => (
                     <div>{children}</div>
-                ),
+                )) as FC,
             }}
         />
     );

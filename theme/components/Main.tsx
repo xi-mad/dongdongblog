@@ -33,16 +33,16 @@ const Main = () => {
         currentPage * POSTS_PER_PAGE
     );
     return (
-        <div className="max-w-4xl mx-auto px-4 py-8">
+        <div className="blog-shell">
             <header className="home-hero">
-                <p className="eyebrow">DONGDONG / NOTES</p>
+                <p className="eyebrow">DONGDONG</p>
                 <h1>
                     {currentTag
                         ? `关于「${currentTag}」的文章`
-                        : '技术、工作与生活里的长期思考'}
+                        : '生活里的片刻记录'}
                 </h1>
                 <p className="hero-copy">
-                    一个工程师的个人博客。写代码，也记录那些值得慢慢想清楚的事。
+                    写下路过的城市、想法和日常。
                 </p>
                 <div className="hero-links">
                     <a href={sitePath('/article/archives')}>
@@ -61,15 +61,15 @@ const Main = () => {
                 </span>
             </div>
 
-            <div className="space-y-6">
+            <div className="post-list">
                 {currentPosts.map((post: Post) => (
                     <article key={post.route} className="post-card">
-                        <div className="flex justify-between items-start mb-3">
+                        <div className="post-meta">
                             <time className="post-date">
                                 {dayjs(post.date).format('YYYY-MM-DD')}
                             </time>
                             {post.tags && post.tags.length > 0 && (
-                                <div className="flex gap-2">
+                                <div className="post-tags">
                                     {post.tags.map((tag: string) => (
                                         <span key={tag} className="post-tag">
                                             # {tag}
@@ -79,7 +79,7 @@ const Main = () => {
                             )}
                         </div>
                         <h2 className="post-title">
-                            <a href={sitePath(post.route)} className="">
+                            <a href={sitePath(post.route)}>
                                 {post.title}
                             </a>
                         </h2>

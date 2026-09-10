@@ -1,6 +1,5 @@
 import { FC } from 'react';
 import { usePageData } from 'rspress/runtime';
-import { useDark } from 'rspress/runtime';
 import { BusuanziMeta, useBusuanzi } from './Busuanzi';
 
 interface PageFrontmatter {
@@ -19,7 +18,6 @@ const BottomTitle: FC = () => {
     const { frontmatter, readingTime, words } = page as unknown as PageData;
     const { date, tags = [] } = frontmatter;
     const { loading, pageView } = useBusuanzi();
-    const isDark = useDark();
     const formatDate = (dateStr?: string) => {
         if (!dateStr) return '';
         return dateStr
@@ -31,9 +29,9 @@ const BottomTitle: FC = () => {
     return (
         <>
             <BusuanziMeta />
-            <div className="flex items-center gap-4 text-sm text-gray-500 -mt-5 -mb-6">
+            <div className="article-meta">
                 {date && (
-                    <time className="flex items-center gap-1">
+                    <time>
                         <svg
                             aria-hidden="true"
                             className="w-4 h-4"
@@ -46,7 +44,7 @@ const BottomTitle: FC = () => {
                     </time>
                 )}
                 {tags.length > 0 && (
-                    <div className="flex items-center gap-2">
+                    <div>
                         <svg
                             aria-hidden="true"
                             className="w-4 h-4"
@@ -55,18 +53,11 @@ const BottomTitle: FC = () => {
                         >
                             <path d="M10.9 2.1l9.899 1.415 1.414 9.9-9.192 9.192a1 1 0 0 1-1.414 0l-9.9-9.9a1 1 0 0 1 0-1.414L10.9 2.1zm.707 2.122L3.828 12l8.486 8.485 7.778-7.778-1.06-7.425-7.425-1.06zm2.12 6.364a2 2 0 1 1 2.83-2.829 2 2 0 0 1-2.83 2.829z" />
                         </svg>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="article-meta-tags">
                             {tags.map((tag: string) => (
                                 <span
                                     key={tag}
-                                    className={`
-                                        px-2 py-0.5 text-xs rounded-full transition-colors
-                                        ${
-                                            isDark
-                                                ? 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-                                                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                                        }
-                                    `}
+                                    className=""
                                 >
                                     # {tag}
                                 </span>
@@ -75,7 +66,7 @@ const BottomTitle: FC = () => {
                     </div>
                 )}
                 {words && (
-                    <div className="flex items-center gap-1">
+                    <div>
                         <svg
                             aria-hidden="true"
                             className="w-4 h-4"
@@ -88,7 +79,7 @@ const BottomTitle: FC = () => {
                     </div>
                 )}
                 {readingTime && (
-                    <div className="flex items-center gap-1">
+                    <div>
                         <svg
                             aria-hidden="true"
                             className="w-4 h-4"
@@ -101,7 +92,7 @@ const BottomTitle: FC = () => {
                     </div>
                 )}
                 {!loading && pageView > 0 && (
-                    <div className="flex items-center gap-1">
+                    <div>
                         <svg
                             aria-hidden="true"
                             className="w-4 h-4"

@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { ReadingTimeEstimator, readingInfoPlugin } from './ReadingInfoPlugin';
+import type { PageIndexInfo } from '@rspress/shared';
 
 describe('ReadingTimeEstimator & ReadingInfoPlugin (Post-refactor)', () => {
     test('should calculate reading time for pure English content', () => {
@@ -38,7 +39,7 @@ describe('ReadingTimeEstimator & ReadingInfoPlugin (Post-refactor)', () => {
             content: 'Hello 你好 123',
             readingTime: undefined,
             words: undefined,
-        } as any;
+        } as unknown as PageIndexInfo;
 
         if (plugin.extendPageData) {
             plugin.extendPageData(pageData);

@@ -2,17 +2,18 @@ import * as path from 'node:path';
 import { defineConfig } from 'rspress/config';
 import { ArticlePlugin } from './plugins/article-plugin/ArticlePlugin';
 import { readingInfoPlugin } from './plugins/reading-info-plugin/ReadingInfoPlugin';
+import { siteConfig } from './site.config';
 export default defineConfig({
     base: '/',
     root: path.join(__dirname, 'docs'),
-    title: "Dongdong's Blog",
+    title: siteConfig.title,
     logo: '/icon.png',
-    logoText: "Dongdong's Blog",
+    logoText: siteConfig.title,
     icon: '/icon.png',
     globalStyles: path.join(__dirname, 'styles/index.css'),
     plugins: [
         ArticlePlugin({
-            postsDir: 'article',
+            postsDir: siteConfig.articlesDir,
         }),
         readingInfoPlugin(),
     ],

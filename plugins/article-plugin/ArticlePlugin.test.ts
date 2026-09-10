@@ -3,6 +3,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ArticlePlugin } from './ArticlePlugin';
 
+interface RuntimeModules {
+    [name: string]: string;
+}
+
+interface TagData {
+    name: string;
+    count: number;
+}
+
 const TEST_DIR_NAME = 'temp-test-articles';
 const TEST_DIR_PATH = path.join(process.cwd(), TEST_DIR_NAME);
 
@@ -91,7 +100,7 @@ describe('ArticlePlugin', () => {
         expect(modules).toHaveProperty('virtual-post-tags');
 
         // 验证导出的虚拟数据格式
-        const postDataStr = (modules as any)['virtual-post-data'];
+        const postDataStr = (modules as RuntimeModules)['virtual-post-data'];
         expect(postDataStr).toContain('export const posts =');
 
         // 解析注入的 JSON
@@ -109,14 +118,14 @@ describe('ArticlePlugin', () => {
         expect(posts[0].excerpt).toContain('This is the excerpt for post 1.');
 
         // 验证标签数与统计结果
-        const tagsDataStr = (modules as any)['virtual-post-tags'];
+        const tagsDataStr = (modules as RuntimeModules)['virtual-post-tags'];
         expect(tagsDataStr).toContain('export const tags =');
         const tagsJsonMatch = tagsDataStr.match(/export const tags = (.*)/);
         expect(tagsJsonMatch).not.toBeNull();
         const tags = JSON.parse(tagsJsonMatch[1]);
         expect(tags).toHaveLength(3); // Tech, Coding, Life
 
-        const techTag = tags.find((t: any) => t.name === 'Tech');
+        const techTag = (tags as TagData[]).find((tag) => tag.name === 'Tech');
         expect(techTag).toBeDefined();
         expect(techTag.count).toBe(1);
     });

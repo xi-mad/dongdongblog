@@ -1,5 +1,5 @@
 module.exports = {
-    content: ['./theme/**/*.tsx', './articles/**/*.mdx'],
+    content: ['./theme/**/*.tsx', './article/**/*.{md,mdx}', './docs/**/*.md'],
     theme: {
         extend: {},
     },

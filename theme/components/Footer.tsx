@@ -8,8 +8,8 @@ const Footer = () => {
 
     return (
         <footer className="site-footer">
-            <p>© {yearString} Dongdong's Blog</p>
-            <p className="footer-note">记录技术、工作与生活里的长期思考。</p>
+            <p>© {yearString} Dongdong’s Blog</p>
+            <p className="footer-note">慢慢生活，偶尔记录。</p>
         </footer>
     );
 };

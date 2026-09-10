@@ -14,7 +14,7 @@ const Pagination: React.FC<PaginationProps> = ({
     const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
     return (
-        <div className="pagination flex justify-center space-x-2 mt-8">
+        <nav className="pagination" aria-label="文章分页">
             <button
                 type="button"
                 onClick={() => onPageChange(currentPage - 1)}
@@ -45,7 +45,7 @@ const Pagination: React.FC<PaginationProps> = ({
             >
                 下一页
             </button>
-        </div>
+        </nav>
     );
 };
 
