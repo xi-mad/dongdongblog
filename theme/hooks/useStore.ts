@@ -7,7 +7,7 @@ interface BlogState {
 
 const listeners = new Set<() => void>();
 const serverState: BlogState = { currentTag: null, currentPage: 1 };
-let cachedSearch = '';
+let cachedSearch: string | null = null;
 let cachedState = serverState;
 
 function readState(): BlogState {
@@ -43,7 +43,7 @@ function updateUrl(update: Partial<BlogState>) {
         url.searchParams.set('page', String(next.currentPage));
     else url.searchParams.delete('page');
     window.history.pushState(null, '', url);
-    cachedSearch = '';
+    cachedSearch = null;
     for (const listener of listeners) listener();
 }
 
