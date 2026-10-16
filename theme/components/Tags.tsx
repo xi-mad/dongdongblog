@@ -8,7 +8,7 @@ const Tags = () => {
     };
 
     return (
-        <section className="tag-panel" aria-label="按标签筛选文章">
+        <section className="tag-panel" aria-label="按标签筛选记录">
             <h3>主题</h3>
             <div className="tag-list">
                 {tags.map((tag) => (

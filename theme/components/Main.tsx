@@ -38,15 +38,15 @@ const Main = () => {
                 <p className="eyebrow">DONGDONG</p>
                 <h1>
                     {currentTag
-                        ? `关于「${currentTag}」的文章`
-                        : '生活里的片刻记录'}
+                        ? `关于「${currentTag}」的记录`
+                        : '慢下来的片刻与日常'}
                 </h1>
                 <p className="hero-copy">
-                    写下路过的城市、想法和日常。
+                    记录走过的城市、散落的念头，和日复一日里真实的生活。
                 </p>
                 <div className="hero-links">
                     <a href={sitePath('/article/archives')}>
-                        浏览全部文章 <span>↗</span>
+                        翻阅全部记录 <span>↗</span>
                     </a>
                     <a href={sitePath('/about')}>
                         关于我 <span>↗</span>
@@ -55,9 +55,9 @@ const Main = () => {
             </header>
 
             <div className="section-heading">
-                <span>最近写作</span>
+                <span>近期随笔</span>
                 <span className="section-count">
-                    {sortedPosts.length} 篇文章
+                    {sortedPosts.length} 篇记录
                 </span>
             </div>
 
@@ -79,9 +79,7 @@ const Main = () => {
                             )}
                         </div>
                         <h2 className="post-title">
-                            <a href={sitePath(post.route)}>
-                                {post.title}
-                            </a>
+                            <a href={sitePath(post.route)}>{post.title}</a>
                         </h2>
                         {/* {post.excerpt && (
                             <p className="text-gray-600 line-clamp-2 text-sm">

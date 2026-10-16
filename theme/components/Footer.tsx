@@ -9,7 +9,7 @@ const Footer = () => {
     return (
         <footer className="site-footer">
             <p>© {yearString} Dongdong’s Blog</p>
-            <p className="footer-note">慢慢生活，偶尔记录。</p>
+            <p className="footer-note">认真生活，慢慢记录，留住走过的时光。</p>
         </footer>
     );
 };

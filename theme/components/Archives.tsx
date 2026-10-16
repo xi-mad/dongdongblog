@@ -45,7 +45,9 @@ const Archives = () => {
         <div className="page-shell">
             <p className="eyebrow">ARCHIVE</p>
             <h1 className="page-title">归档</h1>
-            <p className="page-intro">按时间回看这些写下来的东西。</p>
+            <p className="page-intro">
+                沿时间的轨迹，重拾那些被写下的瞬间与思绪。
+            </p>
             {groupedPosts.map((group) => (
                 <div key={group.year} className="archive-year">
                     <h2>{group.year}</h2>
