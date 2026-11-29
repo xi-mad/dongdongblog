@@ -5,6 +5,7 @@
 
 # Dist
 node_modules
+.astro/
 dist/
 doc_build/
 

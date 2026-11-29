@@ -1,0 +1,106 @@
+---
+import { siteConfig } from '../../site.config';
+
+const currentPath = Astro.url.pathname;
+const isArchives = currentPath.startsWith('/article/archives');
+const isAbout = currentPath.startsWith('/about');
+---
+
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+        <a href="/" class="site-brand">
+            <img
+                src="/icon.png"
+                alt=""
+                width="22"
+                height="22"
+                class="brand-avatar"
+            />
+            <span>{siteConfig.title}</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+            <a
+                href="/article/archives"
+                class="nav-link"
+                aria-current={isArchives ? 'page' : undefined}
+            >
+                归档
+            </a>
+            <a
+                href="/about"
+                class="nav-link"
+                aria-current={isAbout ? 'page' : undefined}
+            >
+                关于
+            </a>
+            <button
+                type="button"
+                class="icon-btn"
+                data-search-open
+                aria-label="搜索文章"
+                title="搜索文章 (Cmd/Ctrl + K)"
+            >
+                <svg
+                    aria-hidden="true"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                </svg>
+            </button>
+            <button
+                type="button"
+                class="icon-btn"
+                data-theme-toggle
+                aria-label="切换明暗主题"
+                title="切换明暗主题"
+            >
+                <span class="sr-only theme-label-dark">切换为深色主题</span>
+                <span class="sr-only theme-label-light">切换为浅色主题</span>
+                <svg
+                    aria-hidden="true"
+                    class="theme-icon-moon"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+                <svg
+                    aria-hidden="true"
+                    class="theme-icon-sun"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2" />
+                    <path d="M12 20v2" />
+                    <path d="m4.93 4.93 1.41 1.41" />
+                    <path d="m17.66 17.66 1.41 1.41" />
+                    <path d="M2 12h2" />
+                    <path d="M20 12h2" />
+                    <path d="m6.34 17.66-1.41 1.41" />
+                    <path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+            </button>
+        </nav>
+    </div>
+</header>

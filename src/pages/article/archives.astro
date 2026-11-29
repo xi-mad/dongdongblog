@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('articles')).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const yearMap = new Map<string, typeof posts>();
+for (const post of posts) {
+    const year = post.data.date.toISOString().slice(0, 4);
+    const list = yearMap.get(year) ?? [];
+    list.push(post);
+    yearMap.set(year, list);
+}
+
+const groups = [...yearMap.entries()]
+    .map(([year, items]) => ({ year, items }))
+    .sort((a, b) => Number(b.year) - Number(a.year));
+---
+
+<BaseLayout title="归档">
+    <h1 class="page-heading">归档</h1>
+    <p class="page-sub">共 {posts.length} 篇记录，按时间倒序排列。</p>
+
+    {
+        groups.map((group) => (
+            <section class="archive-group">
+                <h2>{group.year}</h2>
+                <ul>
+                    {group.items.map((post) => (
+                        <li>
+                            <span class="archive-date">
+                                {post.data.date.toISOString().slice(5, 10)}
+                            </span>
+                            <a
+                                href={`/article/${post.id}.html`}
+                                class="archive-link"
+                            >
+                                {post.data.title}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        ))
+    }
+</BaseLayout>

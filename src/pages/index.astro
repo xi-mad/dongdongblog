@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import { siteConfig } from '../../site.config';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('articles')).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+    for (const tag of post.data.tags) {
+        tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    }
+}
+
+const tags = [...tagCounts.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count);
+---
+
+<BaseLayout>
+    <section class="home-intro">
+        <p class="home-bio">{siteConfig.description}</p>
+    </section>
+
+    <nav class="tag-bar" aria-label="按主题筛选">
+        <button
+            type="button"
+            class="tag-filter is-active"
+            data-tag=""
+            aria-pressed="true"
+        >
+            全部 <span class="tag-count">{posts.length}</span>
+        </button>
+        {
+            tags.map((tag) => (
+                <button
+                    type="button"
+                    class="tag-filter"
+                    data-tag={tag.name}
+                    aria-pressed="false"
+                >
+                    {tag.name} <span class="tag-count">{tag.count}</span>
+                </button>
+            ))
+        }
+    </nav>
+
+    <div class="post-list" id="post-list">
+        {
+            posts.map((post, index) => {
+                const dateText = post.data.date.toISOString().slice(0, 10);
+                return (
+                    <article
+                        class="post-row"
+                        data-tags={JSON.stringify(post.data.tags)}
+                        hidden={index >= 8}
+                    >
+                        <time class="post-date" datetime={dateText}>
+                            {dateText}
+                        </time>
+                        <div class="post-main">
+                            <h2 class="post-title">
+                                <a href={`/article/${post.id}.html`}>
+                                    {post.data.title}
+                                </a>
+                            </h2>
+                            {post.data.tags.length > 0 && (
+                                <span class="post-tags">
+                                    {post.data.tags
+                                        .map((tag: string) => `#${tag}`)
+                                        .join(' ')}
+                                </span>
+                            )}
+                        </div>
+                    </article>
+                );
+            })
+        }
+    </div>
+
+    <p class="empty-state" id="post-empty" hidden>该标签下暂无记录。</p>
+
+    <nav class="pagination" id="pagination" aria-label="文章分页" hidden></nav>
+
+    <script>
+        import '../scripts/home.ts';
+    </script>
+</BaseLayout>

@@ -1,0 +1,22 @@
+<dialog
+    id="search-dialog"
+    class="search-dialog"
+    closedby="any"
+    aria-labelledby="search-dialog-title"
+>
+    <h2 id="search-dialog-title" class="sr-only">搜索文章</h2>
+    <div class="search-head">
+        <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="搜索标题、标签或内容…"
+            autocomplete="off"
+        />
+        <button type="button" class="search-close" id="search-close">
+            关闭
+        </button>
+    </div>
+    <ul id="search-results" class="search-results" hidden></ul>
+    <p id="search-empty" class="search-empty">输入关键词即可检索全部文章。</p>
+</dialog>

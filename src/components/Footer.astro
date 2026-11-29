@@ -1,0 +1,15 @@
+---
+const currentYear = new Date().getFullYear();
+const startYear = 2023;
+const yearText =
+    currentYear === startYear
+        ? String(startYear)
+        : `${startYear}-${currentYear}`;
+---
+
+<footer class="container site-footer">
+    <p>© {yearText} Dongdong’s Blog · 认真生活，慢慢记录。</p>
+    <div class="footer-links">
+        <a href="/rss.xml">RSS</a>
+    </div>
+</footer>

@@ -1,0 +1,104 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ReadingTimeEstimator } from '../../lib/reading-time';
+
+export async function getStaticPaths() {
+    const posts = (await getCollection('articles')).sort(
+        (a, b) => b.data.date.getTime() - a.data.date.getTime()
+    );
+
+    return posts.map((post, index) => ({
+        params: { slug: post.id },
+        props: {
+            post,
+            prevPost: index < posts.length - 1 ? posts[index + 1] : null,
+            nextPost: index > 0 ? posts[index - 1] : null,
+        },
+    }));
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content } = await render(post);
+const { readTime, words } = ReadingTimeEstimator.estimate(post.body ?? '');
+const dateText = post.data.date.toISOString().slice(0, 10);
+---
+
+<BaseLayout title={post.data.title} includeBusuanziReferrer={true}>
+    <article class="article-entry">
+        <header class="article-header">
+            <h1 class="article-title">{post.data.title}</h1>
+            <p class="article-meta">
+                <time datetime={post.data.date.toISOString()}>{dateText}</time>
+                {' · '}
+                <span>{words} 字</span>
+                {' · '}
+                <span>约 {readTime} 分钟</span>
+                {
+                    post.data.tags.length > 0 && (
+                        <>
+                            {' · '}
+                            {post.data.tags.map((tag: string, index: number) => (
+                                <>
+                                    {index > 0 && ' '}
+                                    <a
+                                        href={`/?tag=${encodeURIComponent(tag)}`}
+                                        class="meta-tag"
+                                    >
+                                        #{tag}
+                                    </a>
+                                </>
+                            ))}
+                        </>
+                    )
+                }
+                <span id="busuanzi-pv" hidden></span>
+            </p>
+        </header>
+
+        <div class="prose">
+            <Content />
+        </div>
+    </article>
+
+    {
+        (prevPost || nextPost) && (
+            <nav class="article-pager" aria-label="上下篇导航">
+                {prevPost && (
+                    <a
+                        href={`/article/${prevPost.id}.html`}
+                        class="pager-link"
+                    >
+                        <span>← 上一篇</span>
+                        <span class="pager-title">{prevPost.data.title}</span>
+                    </a>
+                )}
+                {nextPost && (
+                    <a
+                        href={`/article/${nextPost.id}.html`}
+                        class="pager-link pager-link--next"
+                    >
+                        <span>下一篇 →</span>
+                        <span class="pager-title">{nextPost.data.title}</span>
+                    </a>
+                )}
+            </nav>
+        )
+    }
+
+    <script>
+        import { getGlobalBusuanziClient } from '../../lib/busuanzi';
+
+        const pvEl = document.getElementById('busuanzi-pv');
+        if (pvEl) {
+            getGlobalBusuanziClient()
+                .getStats(window.location.pathname)
+                .then((data) => {
+                    if (data.page_pv > 0) {
+                        pvEl.textContent = ` · ${data.page_pv} 次阅读`;
+                        pvEl.hidden = false;
+                    }
+                });
+        }
+    </script>
+</BaseLayout>

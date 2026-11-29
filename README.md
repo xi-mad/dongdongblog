@@ -1,4 +1,6 @@
-# Rspress Website
+# Dongdong's Blog
+
+个人博客，基于 Astro、TypeScript 与 Bun 构建，部署在 Cloudflare Workers Static Assets。
 
 ## Setup
 
