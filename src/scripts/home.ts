@@ -5,6 +5,10 @@ interface HomeState {
     page: number;
 }
 
+const reducedMotionMedia = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+);
+
 function readState(): HomeState {
     const params = new URLSearchParams(window.location.search);
     const rawPage = Number.parseInt(params.get('page') ?? '1', 10);
@@ -23,7 +27,10 @@ function writeState(next: HomeState, scrollToTop: boolean) {
     window.history.pushState(null, '', url);
     render();
     if (scrollToTop) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({
+            top: 0,
+            behavior: reducedMotionMedia.matches ? 'auto' : 'smooth',
+        });
     }
 }
 
@@ -56,6 +63,8 @@ function render() {
     );
     const pagination = document.getElementById('pagination');
     const empty = document.getElementById('post-empty');
+    const filterStatus = document.getElementById('filter-status');
+    const filterStatusText = document.getElementById('filter-status-text');
     if (!pagination || !empty) return;
 
     const { tag, page } = readState();
@@ -74,6 +83,15 @@ function render() {
             matched.push(row);
         } else {
             row.hidden = true;
+        }
+    }
+
+    if (filterStatus && filterStatusText) {
+        if (tag) {
+            filterStatusText.textContent = `当前筛选：#${tag}（共 ${matched.length} 篇）`;
+            filterStatus.hidden = false;
+        } else {
+            filterStatus.hidden = true;
         }
     }
 
@@ -121,5 +139,24 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
     });
 }
 
+for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    '[data-tag-link]'
+)) {
+    link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const clickedTag = link.dataset.tagLink || null;
+        writeState({ tag: clickedTag, page: 1 }, true);
+    });
+}
+
+for (const resetId of ['filter-reset', 'empty-reset']) {
+    const resetBtn = document.getElementById(resetId);
+    resetBtn?.addEventListener('click', () => {
+        writeState({ tag: null, page: 1 }, false);
+    });
+}
+
 window.addEventListener('popstate', render);
 render();
+
+export {};

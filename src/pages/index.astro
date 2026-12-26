@@ -21,6 +21,7 @@ const tags = [...tagCounts.entries()]
 
 <BaseLayout>
     <section class="home-intro">
+        <h1 class="home-title">{siteConfig.title}</h1>
         <p class="home-bio">{siteConfig.description}</p>
     </section>
 
@@ -47,6 +48,19 @@ const tags = [...tagCounts.entries()]
         }
     </nav>
 
+    <div
+        class="filter-status"
+        id="filter-status"
+        role="status"
+        aria-live="polite"
+        hidden
+    >
+        <span id="filter-status-text"></span>
+        <button type="button" class="filter-reset" id="filter-reset">
+            查看全部
+        </button>
+    </div>
+
     <div class="post-list" id="post-list">
         {
             posts.map((post, index) => {
@@ -67,11 +81,17 @@ const tags = [...tagCounts.entries()]
                                 </a>
                             </h2>
                             {post.data.tags.length > 0 && (
-                                <span class="post-tags">
-                                    {post.data.tags
-                                        .map((tag: string) => `#${tag}`)
-                                        .join(' ')}
-                                </span>
+                                <div class="post-tags">
+                                    {post.data.tags.map((tag: string) => (
+                                        <a
+                                            href={`/?tag=${encodeURIComponent(tag)}`}
+                                            class="post-tag-link"
+                                            data-tag-link={tag}
+                                        >
+                                            #{tag}
+                                        </a>
+                                    ))}
+                                </div>
                             )}
                         </div>
                     </article>
@@ -80,7 +100,12 @@ const tags = [...tagCounts.entries()]
         }
     </div>
 
-    <p class="empty-state" id="post-empty" hidden>该标签下暂无记录。</p>
+    <div class="empty-state" id="post-empty" hidden>
+        <p>该标签下暂无记录。</p>
+        <button type="button" class="btn-secondary" id="empty-reset">
+            查看全部文章
+        </button>
+    </div>
 
     <nav class="pagination" id="pagination" aria-label="文章分页" hidden></nav>
 

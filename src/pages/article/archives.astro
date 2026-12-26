@@ -20,19 +20,29 @@ const groups = [...yearMap.entries()]
 ---
 
 <BaseLayout title="归档">
-    <h1 class="page-heading">归档</h1>
-    <p class="page-sub">共 {posts.length} 篇记录，按时间倒序排列。</p>
+    <header class="page-header">
+        <h1 class="page-heading">归档</h1>
+        <p class="page-sub">共 {posts.length} 篇记录，按时间倒序排列。</p>
+    </header>
 
     {
         groups.map((group) => (
             <section class="archive-group">
-                <h2>{group.year}</h2>
+                <div class="archive-group-head">
+                    <h2>{group.year}</h2>
+                    <span class="archive-group-count">
+                        {group.items.length} 篇
+                    </span>
+                </div>
                 <ul>
                     {group.items.map((post) => (
                         <li>
-                            <span class="archive-date">
+                            <time
+                                class="archive-date"
+                                datetime={post.data.date.toISOString().slice(0, 10)}
+                            >
                                 {post.data.date.toISOString().slice(5, 10)}
-                            </span>
+                            </time>
                             <a
                                 href={`/article/${post.id}.html`}
                                 class="archive-link"

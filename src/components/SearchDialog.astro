@@ -6,17 +6,48 @@
 >
     <h2 id="search-dialog-title" class="sr-only">搜索文章</h2>
     <div class="search-head">
+        <svg
+            aria-hidden="true"
+            class="search-head-icon"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+        </svg>
         <input
             id="search-input"
             class="search-input"
             type="search"
             placeholder="搜索标题、标签或内容…"
             autocomplete="off"
+            aria-controls="search-results"
         />
         <button type="button" class="search-close" id="search-close">
             关闭
         </button>
     </div>
+    <p
+        id="search-status"
+        class="search-status"
+        role="status"
+        aria-live="polite"
+        hidden
+    ></p>
     <ul id="search-results" class="search-results" hidden></ul>
     <p id="search-empty" class="search-empty">输入关键词即可检索全部文章。</p>
+    <div class="search-foot" aria-hidden="true">
+        <div class="search-hints">
+            <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+            <span><kbd>↵</kbd> 打开</span>
+            <span><kbd>Esc</kbd> 关闭</span>
+        </div>
+        <span>支持标题、标签与正文</span>
+    </div>
 </dialog>

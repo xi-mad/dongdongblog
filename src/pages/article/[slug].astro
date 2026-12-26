@@ -19,35 +19,39 @@ export async function getStaticPaths() {
 }
 
 const { post, prevPost, nextPost } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const { readTime, words } = ReadingTimeEstimator.estimate(post.body ?? '');
 const dateText = post.data.date.toISOString().slice(0, 10);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
 <BaseLayout title={post.data.title} includeBusuanziReferrer={true}>
+    <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">← 全部文章</a>
+        <span aria-hidden="true">/</span>
+        <a href="/article/archives">归档</a>
+    </nav>
+
     <article class="article-entry">
         <header class="article-header">
             <h1 class="article-title">{post.data.title}</h1>
             <p class="article-meta">
                 <time datetime={post.data.date.toISOString()}>{dateText}</time>
-                {' · '}
+                <span class="meta-sep" aria-hidden="true">·</span>
                 <span>{words} 字</span>
-                {' · '}
+                <span class="meta-sep" aria-hidden="true">·</span>
                 <span>约 {readTime} 分钟</span>
                 {
                     post.data.tags.length > 0 && (
                         <>
-                            {' · '}
-                            {post.data.tags.map((tag: string, index: number) => (
-                                <>
-                                    {index > 0 && ' '}
-                                    <a
-                                        href={`/?tag=${encodeURIComponent(tag)}`}
-                                        class="meta-tag"
-                                    >
-                                        #{tag}
-                                    </a>
-                                </>
+                            <span class="meta-sep" aria-hidden="true">·</span>
+                            {post.data.tags.map((tag: string) => (
+                                <a
+                                    href={`/?tag=${encodeURIComponent(tag)}`}
+                                    class="meta-tag"
+                                >
+                                    #{tag}
+                                </a>
                             ))}
                         </>
                     )
@@ -55,6 +59,50 @@ const dateText = post.data.date.toISOString().slice(0, 10);
                 <span id="busuanzi-pv" hidden></span>
             </p>
         </header>
+
+        {
+            tocHeadings.length >= 3 && (
+                <details class="article-toc">
+                    <summary>
+                        <span>目录（{tocHeadings.length} 节）</span>
+                        <svg
+                            aria-hidden="true"
+                            class="toc-chevron"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </summary>
+                    <nav aria-label="文章目录">
+                        <ul class="toc-list">
+                            {tocHeadings.map((heading) => (
+                                <li
+                                    class:list={[
+                                        'toc-item',
+                                        heading.depth === 3 && 'toc-item--sub',
+                                    ]}
+                                >
+                                    <a
+                                        href={`#${heading.slug}`}
+                                        class="toc-link"
+                                        data-toc-link={heading.slug}
+                                    >
+                                        {heading.text}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                </details>
+            )
+        }
 
         <div class="prose">
             <Content />
@@ -69,7 +117,7 @@ const dateText = post.data.date.toISOString().slice(0, 10);
                         href={`/article/${prevPost.id}.html`}
                         class="pager-link"
                     >
-                        <span>← 上一篇</span>
+                        <span class="pager-label">← 上一篇</span>
                         <span class="pager-title">{prevPost.data.title}</span>
                     </a>
                 )}
@@ -78,7 +126,7 @@ const dateText = post.data.date.toISOString().slice(0, 10);
                         href={`/article/${nextPost.id}.html`}
                         class="pager-link pager-link--next"
                     >
-                        <span>下一篇 →</span>
+                        <span class="pager-label">下一篇 →</span>
                         <span class="pager-title">{nextPost.data.title}</span>
                     </a>
                 )}
@@ -95,7 +143,7 @@ const dateText = post.data.date.toISOString().slice(0, 10);
                 .getStats(window.location.pathname)
                 .then((data) => {
                     if (data.page_pv > 0) {
-                        pvEl.textContent = ` · ${data.page_pv} 次阅读`;
+                        pvEl.textContent = `· ${data.page_pv} 次阅读`;
                         pvEl.hidden = false;
                     }
                 });
