@@ -82,8 +82,8 @@
     --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
     /* Editorial layout measures */
-    --measure-page: 46rem;
-    --measure-prose: 42rem;
+    --measure-page: 56rem;
+    --measure-prose: 50rem;
 
     color-scheme: light dark;
 }
@@ -543,8 +543,8 @@ summary:focus-visible {
 .tag-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
-    padding-bottom: var(--space-6);
+    gap: var(--space-1) var(--space-2);
+    padding-bottom: var(--space-4);
     border-bottom: 1px solid var(--line);
 }
 
@@ -552,14 +552,14 @@ summary:focus-visible {
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
-    min-block-size: 2.75rem;
-    padding: var(--space-2) var(--space-3);
+    min-block-size: 1.875rem;
+    padding: var(--space-1) 0.625rem;
     border: 1px solid transparent;
     border-radius: var(--radius-full);
     background: transparent;
     color: var(--muted);
     font-size: var(--text-sm);
-    line-height: 1.2;
+    line-height: 1.25;
     transition: color var(--duration-fast) var(--ease-out),
         background-color var(--duration-fast) var(--ease-out),
         border-color var(--duration-fast) var(--ease-out),
@@ -1560,6 +1560,11 @@ dialog.search-dialog[open]:where(:not([data-closing])) {
         justify-content: center;
         border-color: transparent;
         background: transparent;
+    }
+
+    .tag-filter {
+        min-block-size: 2.25rem;
+        padding: var(--space-1) var(--space-3);
     }
 
     .post-row {
